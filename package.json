@@ -9,7 +9,7 @@
   },
   "capacitor": {
     "appId": "com.mgmedicamentos.app",
-    "appName": "MG Medicamentos",
+    "appName": "MG Care: Miastenia Gravis",
     "webDir": "www"
   },
   "dependencies": {

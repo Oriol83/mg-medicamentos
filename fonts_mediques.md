@@ -1,4 +1,4 @@
-# Fonts mèdiques oficials – Base de dades MG Medicamentos
+# Fonts mèdiques oficials – Base de dades MG Care: Miastenia Gravis
 
 Aquest document llista les webs i documents oficials que s’han consultat per elaborar la base de dades de medicaments (contraindicats, precaució i indicats) en relació amb la Miastènia Gravis. Podeu usar aquesta llista com a referència si Google Play o un revisor demana proves de les fonts.
 
