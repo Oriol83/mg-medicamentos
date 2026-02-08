@@ -1,0 +1,8 @@
+{
+  "appId": "com.mgmedicamentos.app",
+  "appName": "MG Medicamentos",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

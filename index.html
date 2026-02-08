@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta medicamentos no recomendados o contraindicados en Miastenia Gravis">
+  <title>Medicamentos y Miastenia Gravis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-content">
+        <div class="header-row">
+          <div>
+            <h1 id="i18n-header-title">Medicamentos y Miastenia Gravis</h1>
+            <p class="subtitle" id="i18n-header-subtitle">Consulta qué medicamentos evitar o usar con precaución si tienes MG</p>
+          </div>
+          <nav class="lang-switcher" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn active" data-lang="es" title="Español">ES</button>
+            <button type="button" class="lang-btn" data-lang="ca" title="Català">CA</button>
+            <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Secciones de la app">
+      <button type="button" class="tab-btn active" role="tab" id="tab-inicio" aria-selected="true" aria-controls="panel-inicio" data-tab="inicio" data-i18n="tab_inicio">Inicio</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-consejos" aria-selected="false" aria-controls="panel-consejos" data-tab="consejos" data-i18n="tab_consejos">Consejos</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-contraindicados" aria-selected="false" aria-controls="panel-contraindicados" data-tab="contraindicados" data-i18n="tab_contraindicados">Contraindicados</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-indicados" aria-selected="false" aria-controls="panel-indicados" data-tab="indicados" data-i18n="tab_indicados">Indicados</button>
+    </nav>
+
+    <div id="panel-inicio" class="tab-panel active" role="tabpanel" aria-labelledby="tab-inicio">
+      <section class="aviso-legal" aria-label="Aviso importante">
+        <p id="i18n-aviso-legal"><strong>Ante todo:</strong> En caso de dudas, consulte siempre con su médico o neurólogo. Esta aplicación es meramente informativa. La app no se hace responsable del uso indebido de la información proporcionada.</p>
+        <p id="i18n-disclaimer-medical-device" class="disclaimer-medical">Esta aplicación no es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna condición médica. Consulte siempre a un profesional sanitario para consejo, diagnóstico o tratamiento médico.</p>
+      </section>
+
+      <section class="memoria" aria-label="En memoria de la Dra. Isabel Illa Sendra">
+        <h2 class="memoria-title" id="i18n-memoria-title">En memoria de la Dra. Isabel Illa Sendra</h2>
+        <p class="memoria-texto" id="i18n-memoria-p1"></p>
+        <p class="memoria-texto" id="i18n-memoria-p2"></p>
+        <p class="memoria-texto memoria-despedida" id="i18n-memoria-p3"></p>
+      </section>
+
+      <p class="autor-block" id="i18n-autor">copiright O.A.Q. 2026</p>
+    </div>
+
+    <div id="panel-consejos" class="tab-panel" role="tabpanel" aria-labelledby="tab-consejos" hidden>
+      <section class="consejos-section">
+        <h2 class="consejos-title" id="i18n-consejos-title">Consejos saludables para mantener la MG controlada</h2>
+        <ul class="consejos-lista">
+          <li data-i18n="consejos_li1"></li>
+          <li data-i18n="consejos_li2"></li>
+          <li data-i18n="consejos_li3"></li>
+          <li data-i18n="consejos_li4"></li>
+          <li data-i18n="consejos_li5"></li>
+          <li data-i18n="consejos_li6"></li>
+          <li data-i18n="consejos_li7"></li>
+          <li data-i18n="consejos_li8"></li>
+          <li data-i18n="consejos_li9"></li>
+        </ul>
+      </section>
+    </div>
+
+    <div id="panel-contraindicados" class="tab-panel" role="tabpanel" aria-labelledby="tab-contraindicados" hidden>
+      <section class="search-section">
+        <label for="busqueda" class="visually-hidden">Buscar medicamento</label>
+        <input
+          type="search"
+          id="busqueda"
+          class="search-input"
+          placeholder="Buscar por nombre (ej. ciprofloxacino, estatinas...)"
+          autocomplete="off"
+        >
+        <div class="filters">
+          <span class="filter-label" id="i18n-filter-riesgo">Riesgo:</span>
+          <button type="button" class="filter-btn active" data-nivel="" data-i18n="filter_todos">Todos</button>
+          <button type="button" class="filter-btn" data-nivel="evitar" data-i18n="filter_evitar">Evitar</button>
+          <button type="button" class="filter-btn" data-nivel="precaucion" data-i18n="filter_precaucion">Precaución</button>
+          <button type="button" class="filter-btn" data-nivel="vigilar" data-i18n="filter_vigilar">Vigilar</button>
+        </div>
+      </section>
+
+      <section class="disclaimer disclaimer-meds">
+        <p id="i18n-disclaimer-meds"><strong>Importante:</strong> La información sobre medicamentos es orientativa. Consulte con su médico o neurólogo antes de tomar o dejar cualquier medicamento. Informe a cualquier médico o dentista de su diagnóstico de MG.</p>
+      </section>
+
+      <section class="results" aria-live="polite">
+        <p id="contador" class="contador"></p>
+        <ul id="lista-medicamentos" class="lista-medicamentos"></ul>
+        <p id="sin-resultados" class="sin-resultados hidden">No se encontraron medicamentos que coincidan con la búsqueda.</p>
+      </section>
+    </div>
+
+    <div id="panel-indicados" class="tab-panel" role="tabpanel" aria-labelledby="tab-indicados" hidden>
+      <section class="seguros-section" aria-label="Medicamentos indicados o seguros en MG">
+        <h2 class="seguros-title" id="i18n-seguros-title">Medicamentos indicados (seguros) en MG</h2>
+        <p class="seguros-intro" id="i18n-seguros-intro">Lista orientativa de medicamentos habituales que suelen considerarse de riesgo bajo en Miastenia Gravis. <strong>Siempre consulte con su médico o neurólogo</strong> antes de tomar cualquier medicamento.</p>
+        <div id="lista-seguros" class="lista-seguros"></div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p id="i18n-footer-p1">Basado en <em>International Consensus Guidance for the Management of Myasthenia Gravis</em>, la Myasthenia Gravis Foundation of America (MGFA) y la <a href="https://www.neuromuscularbcn.org/investigacion/enf-neuromusculares-autoinmunes/miastenia-gravis/" target="_blank" rel="noopener noreferrer">Unitat de Malalties Neuromusculars – Neuromuscular BCN (Hospital Sant Pau)</a>.</p>
+      <p id="i18n-footer-p2">No sustituye la opinión médica. Consulte siempre a su especialista. La app no se hace responsable del uso indebido de la información.</p>
+      <p id="i18n-footer-privacy"><a id="i18n-privacy-link" href="#" target="_blank" rel="noopener noreferrer">Política de privacidad</a></p>
+    </footer>
+  </div>
+
+  <script src="medicamentos.js"></script>
+  <script src="translations.js"></script>
+  <script src="medicamentos-i18n-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

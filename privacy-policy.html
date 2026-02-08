@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de privacidad – MG Medicamentos</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 0 auto; padding: 1.5rem; line-height: 1.6; color: #333; }
+    h1 { font-size: 1.5rem; border-bottom: 1px solid #ccc; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    p { margin: 0.5rem 0; }
+    .lang-nav { margin-bottom: 1.5rem; }
+    .lang-nav a { margin-right: 1rem; color: #5a7d5e; text-decoration: underline; }
+    section { display: none; }
+    section.active { display: block; }
+    .updated { font-size: 0.9rem; color: #666; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <nav class="lang-nav" aria-label="Idioma">
+    <a href="#es" data-lang="es">Español</a>
+    <a href="#ca" data-lang="ca">Català</a>
+    <a href="#en" data-lang="en">English</a>
+  </nav>
+
+  <section id="policy-es" class="active" lang="es">
+    <h1>Política de privacidad – MG Medicamentos</h1>
+    <p class="updated">Última actualización: febrero de 2025</p>
+    <p>La aplicación <strong>MG Medicamentos</strong> («la app») es una aplicación informativa sobre medicamentos en relación con la Miastenia Gravis. Esta política describe el tratamiento de datos en la app.</p>
+    <h2>Responsable</h2>
+    <p>copiright O.A.Q. 2026. Para cuestiones sobre privacidad, puede contactar indicando en el asunto «MG Medicamentos – Privacidad».</p>
+    <h2>Datos que recopilamos</h2>
+    <p><strong>Esta aplicación no recopila datos personales.</strong> No enviamos información a servidores externos ni utilizamos servicios de análisis o seguimiento.</p>
+    <h2>Almacenamiento local</h2>
+    <p>La app puede guardar en el dispositivo (localStorage) únicamente la preferencia de idioma elegida (español, catalán o inglés). Estos datos permanecen en el dispositivo y no se transmiten a terceros.</p>
+    <h2>Enlaces externos</h2>
+    <p>La app puede contener enlaces a sitios externos (por ejemplo, Neuromuscular BCN). No somos responsables de las políticas de privacidad de esos sitios.</p>
+    <h2>Cambios</h2>
+    <p>Cualquier cambio en esta política se reflejará en esta página con la fecha de actualización.</p>
+  </section>
+
+  <section id="policy-ca" lang="ca">
+    <h1>Política de privacitat – MG Medicaments</h1>
+    <p class="updated">Última actualització: febrer de 2025</p>
+    <p>L'aplicació <strong>MG Medicaments</strong> («l'app») és una aplicació informativa sobre medicaments en relació amb la Miastènia Gravis. Aquesta política descriu el tractament de dades a l'app.</p>
+    <h2>Responsable</h2>
+    <p>copiright O.A.Q. 2026. Per a qüestions sobre privacitat, podeu contactar indicant a l'assumpte «MG Medicaments – Privacitat».</p>
+    <h2>Dades que recollim</h2>
+    <p><strong>Aquesta aplicació no recull dades personals.</strong> No enviem informació a servidors externs ni utilitzem serveis d'anàlisi o seguiment.</p>
+    <h2>Emmagatzematge local</h2>
+    <p>L'app pot guardar al dispositiu (localStorage) únicament la preferència d'idioma triada (espanyol, català o anglès). Aquestes dades romanen al dispositiu i no es transmeten a tercers.</p>
+    <h2>Enllaços externs</h2>
+    <p>L'app pot contenir enllaços a llocs externs (per exemple, Neuromuscular BCN). No som responsables de les polítiques de privacitat d'aquests llocs.</p>
+    <h2>Canvis</h2>
+    <p>Qualsevol canvi en aquesta política es reflectirà en aquesta pàgina amb la data d'actualització.</p>
+  </section>
+
+  <section id="policy-en" lang="en">
+    <h1>Privacy Policy – MG Medicamentos</h1>
+    <p class="updated">Last updated: February 2025</p>
+    <p>The <strong>MG Medicamentos</strong> application («the app») is an informational app about medications in relation to Myasthenia Gravis. This policy describes how the app handles data.</p>
+    <h2>Data Controller</h2>
+    <p>copiright O.A.Q. 2026. For privacy-related questions, you may contact using the subject line «MG Medicamentos – Privacy».</p>
+    <h2>Data We Collect</h2>
+    <p><strong>This application does not collect personal data.</strong> We do not send information to external servers or use analytics or tracking services.</p>
+    <h2>Local Storage</h2>
+    <p>The app may store on the device (localStorage) only the language preference selected (Spanish, Catalan, or English). This data remains on the device and is not transmitted to third parties.</p>
+    <h2>External Links</h2>
+    <p>The app may contain links to external sites (e.g. Neuromuscular BCN). We are not responsible for the privacy policies of those sites.</p>
+    <h2>Changes</h2>
+    <p>Any changes to this policy will be reflected on this page with the update date.</p>
+  </section>
+
+  <script>
+    (function() {
+      var hash = window.location.hash.slice(1) || 'es';
+      var sections = document.querySelectorAll('section[id^="policy-"]');
+      var lang = hash === 'ca' || hash === 'en' ? hash : 'es';
+      document.querySelectorAll('.lang-nav a').forEach(function(a) {
+        a.addEventListener('click', function(e) {
+          e.preventDefault();
+          var l = a.getAttribute('data-lang');
+          sections.forEach(function(s) { s.classList.remove('active'); });
+          var sel = document.getElementById('policy-' + l);
+          if (sel) sel.classList.add('active');
+          window.location.hash = l;
+        });
+      });
+      sections.forEach(function(s) { s.classList.remove('active'); });
+      var sel = document.getElementById('policy-' + lang);
+      if (sel) sel.classList.add('active');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "mg-medicamentos",
+  "version": "1.0.0",
+  "description": "Consulta medicamentos no recomendados o contraindicados en Miastenia Gravis",
+  "scripts": {
+    "copy-web": "node -e \"const fs=require('fs'); if(!fs.existsSync('www'))fs.mkdirSync('www'); ['index.html','styles.css','app.js','medicamentos.js','medicamentos-i18n-data.js','translations.js','privacy-policy.html'].forEach(f=>fs.copyFileSync(f,'www/'+f));\"",
+    "sync": "npm run copy-web && npx cap sync android",
+    "build:android": "npm run sync && npx cap open android"
+  },
+  "capacitor": {
+    "appId": "com.mgmedicamentos.app",
+    "appName": "MG Medicamentos",
+    "webDir": "www"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.2"
+  },
+  "capabilities": {
+    "webDir": "www"
+  }
+}
